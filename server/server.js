@@ -19,6 +19,10 @@ app.get('/api/test-db', testDbHandler);
 const debugHandler = require('../lib/debugHandler');
 app.get('/api/debug', debugHandler);
 
+// Admin endpoint (temporary) to list enquiries. Protected by X-ADMIN-KEY header matching process.env.ADMIN_KEY
+const adminHandler = require('../lib/adminHandler');
+app.get('/api/admin/enquiries', adminHandler);
+
 app.use((req, res) => {
   res.status(404).sendFile(path.join(__dirname, '..', 'public', 'index.html'));
 });

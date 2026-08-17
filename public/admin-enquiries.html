@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AAREM — Admin: Enquiries</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:20px}
+    .controls{margin-bottom:12px}
+    input[type="text"]{padding:8px;width:360px}
+    button{padding:8px 12px}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{border:1px solid #ddd;padding:8px;text-align:left}
+    th{background:#f2f2f2}
+    .muted{color:#666;font-size:0.9rem}
+  </style>
+</head>
+<body>
+  <h1>Admin — Enquiries</h1>
+  <p class="muted">This is a temporary admin view. Provide the Admin Key below to fetch recent enquiries. Do not expose this page publicly in production.</p>
+
+  <div class="controls">
+    <label>Admin Key: <input id="adminKey" type="text" placeholder="Enter admin key" /></label>
+    <button id="loadBtn">Load enquiries</button>
+    <label style="margin-left:12px">Limit: <input id="limit" type="number" value="50" min="1" max="200" style="width:80px"/></label>
+  </div>
+
+  <div id="status"></div>
+  <div id="list"></div>
+
+  <script src="js/admin-enquiries.js"></script>
+</body>
+</html>
