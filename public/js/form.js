@@ -1,5 +1,6 @@
 /* AAREM — Enquiry form validation + submission */
 (function () {
+  const API_BASE_URL = window.AAREM_API_URL || 'http://localhost:3000';
   const form = document.getElementById('enquiry-form');
   if (!form) return;
   const successPanel = document.querySelector('.form-success');
@@ -83,7 +84,7 @@
     submitBtn.textContent = 'Sending…';
 
     try {
-      const res = await fetch('/api/enquiry', {
+      const res = await fetch(`${API_BASE_URL}/api/enquiry`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

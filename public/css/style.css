@@ -155,7 +155,9 @@ section { position: relative; }
   padding: 22px var(--gutter);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  /* keep navigation items left-aligned; push .brand to the far right with margin-left:auto */
+  justify-content: flex-start;
+  gap: clamp(18px, 2vw, 34px);
   transition: background 0.45s var(--ease), padding 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
 .site-header.is-transparent { background: transparent; }
@@ -171,7 +173,10 @@ section { position: relative; }
   display: flex;
   flex-direction: column;
   line-height: 1;
+  /* place logo at the top-left of the header */
   align-items: flex-start;
+  margin-left: 0;
+  order: 1;
 }
 .brand .brand-main {
   font-family: var(--font-serif);
@@ -189,10 +194,10 @@ section { position: relative; }
   height: 90px;
   width: auto;
   object-fit: contain;
-  opacity: 0.95;
-  filter: brightness(1.1) contrast(1.05);
-  mix-blend-mode: multiply;
-  transition: opacity 0.3s ease, filter 0.3s ease;
+  opacity: 0.9;
+  filter: brightness(1.05) contrast(0.82) saturate(0.7) drop-shadow(0 0 8px rgba(255,255,255,0.06));
+  mix-blend-mode: normal;
+  transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
 }
 .site-header.is-transparent .brand { color: var(--cream); }
 .site-header.is-solid .brand { color: var(--forest-deep); }
@@ -201,6 +206,9 @@ section { position: relative; }
   display: flex;
   align-items: center;
   gap: 44px;
+  margin-right: 0;
+  order: 2;
+  margin-left: auto;
 }
 .nav-links { display: flex; gap: 38px; list-style: none; margin: 0; padding: 0; }
 .nav-links a {
