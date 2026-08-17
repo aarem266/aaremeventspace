@@ -11,6 +11,10 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 
 app.all('/api/enquiry', enquiryHandler);
 
+// Temporary endpoint to check MongoDB connectivity
+const testDbHandler = require('../lib/testDbHandler');
+app.get('/api/test-db', testDbHandler);
+
 app.use((req, res) => {
   res.status(404).sendFile(path.join(__dirname, '..', 'public', 'index.html'));
 });

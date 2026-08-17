@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DB Test — AAREM</title>
+  <style>
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; padding: 40px; background:#f7f3e8; }
+    .card { background: white; padding: 22px; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); max-width:720px; }
+    pre { white-space: pre-wrap; word-break: break-word; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>MongoDB Test</h1>
+    <p>This page calls <code>/api/test-db</code> to verify the server can connect to MongoDB.</p>
+    <button id="check">Check DB</button>
+    <div id="result" style="margin-top:18px;"></div>
+  </div>
+  <script>
+    document.getElementById('check').addEventListener('click', async function () {
+      const r = document.getElementById('result');
+      r.textContent = 'Checking...';
+      try {
+        const res = await fetch('/api/test-db');
+        const json = await res.json();
+        if (res.ok) {
+          r.innerHTML = '<strong style="color:green">OK</strong> — ' + (json.message || '') + '<br/>Enquiry documents: ' + (json.enquiryCount ?? 'N/A') + '<pre>' + JSON.stringify(json, null, 2) + '</pre>';
+        } else {
+          r.innerHTML = '<strong style="color:crimson">ERROR</strong> — ' + (json.message || res.statusText) + '<pre>' + JSON.stringify(json, null, 2) + '</pre>';
+        }
+      } catch (err) {
+        r.innerHTML = '<strong style="color:crimson">NETWORK ERROR</strong> — ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
