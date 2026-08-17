@@ -15,6 +15,10 @@ app.all('/api/enquiry', enquiryHandler);
 const testDbHandler = require('../lib/testDbHandler');
 app.get('/api/test-db', testDbHandler);
 
+// Debug endpoint to inspect runtime env (no secrets leaked)
+const debugHandler = require('../lib/debugHandler');
+app.get('/api/debug', debugHandler);
+
 app.use((req, res) => {
   res.status(404).sendFile(path.join(__dirname, '..', 'public', 'index.html'));
 });
