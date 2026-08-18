@@ -23,6 +23,10 @@ app.get('/api/debug', debugHandler);
 const adminHandler = require('../lib/adminHandler');
 app.get('/api/admin/enquiries', adminHandler);
 
+app.get('/health', (req, res) => {
+  res.status(200).json({ ok: true });
+});
+
 app.use((req, res) => {
   res.status(404).sendFile(path.join(__dirname, '..', 'public', 'index.html'));
 });
