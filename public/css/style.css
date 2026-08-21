@@ -173,10 +173,20 @@ section { position: relative; }
   display: flex;
   flex-direction: column;
   line-height: 1;
-  /* place logo at the top-left of the header */
   align-items: flex-start;
   margin-left: 0;
   order: 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+.site-header.is-solid .brand {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 .brand .brand-main {
   font-family: var(--font-serif);
@@ -191,13 +201,10 @@ section { position: relative; }
   opacity: 0.75;
 }
 .brand .logo-img {
-  height: 90px;
+  display: block;
+  height: 52px;
   width: auto;
   object-fit: contain;
-  opacity: 0.9;
-  filter: brightness(1.05) contrast(0.82) saturate(0.7) drop-shadow(0 0 8px rgba(255,255,255,0.06));
-  mix-blend-mode: normal;
-  transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
 }
 .site-header.is-transparent .brand { color: var(--cream); }
 .site-header.is-solid .brand { color: var(--forest-deep); }
