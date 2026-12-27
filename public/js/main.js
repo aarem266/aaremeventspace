@@ -74,7 +74,16 @@
 
   // Keep a poster visible until the decorative video has started playing.
   const heroVideo = heroMedia?.querySelector('video');
+  const portraitLayout = heroVideo && window.matchMedia('(max-width: 767px) and (orientation: portrait)');
+  function updateHeroPoster() {
+    if (heroVideo) {
+      heroVideo.poster = portraitLayout.matches
+        ? 'assets/optimized/hero-portrait-poster.webp'
+        : 'assets/optimized/hero-poster.webp';
+    }
+  }
   if (heroVideo) {
+    updateHeroPoster();
     heroVideo.muted = true;
     heroVideo.addEventListener('timeupdate', () => {
       if (!heroVideo.paused && heroVideo.currentTime > 0) heroMedia.classList.add('is-playing');
@@ -108,6 +117,15 @@
     if (heroVideo) {
       document.addEventListener('visibilitychange', syncVideo);
       hero.addEventListener('touchend', syncVideo, { passive: true, once: true });
+      heroVideo.addEventListener('playing', syncVideo);
+      function switchOrientation() {
+        updateHeroPoster();
+        heroMedia.classList.remove('is-playing');
+        heroVideo.load();
+        syncVideo();
+      }
+      if (portraitLayout.addEventListener) portraitLayout.addEventListener('change', switchOrientation);
+      else portraitLayout.addListener(switchOrientation);
     }
   }
 
