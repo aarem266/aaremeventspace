@@ -6,6 +6,7 @@
   ],
   "routes": [
     { "src": "/api/enquiry", "dest": "/api/enquiry.js" },
+    { "src": "/assets/optimized/(.*)", "dest": "/public/assets/optimized/$1", "headers": { "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800" } },
     { "src": "/(.*)", "dest": "/public/$1" }
   ]
 }

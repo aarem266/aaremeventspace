@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="interior-page">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,15 +12,19 @@
 <meta property="og:url" content="https://www.aarembyfarmofeden.com/contact.html">
 <meta property="og:site_name" content="AAREM by Farm of Eden">
 <meta name="theme-color" content="#1F321F">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/optimized/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/optimized/fonts/jost-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script defer src="js/media-art.js"></script>
+<script defer src="js/main.js"></script>
+<script defer src="js/app-config.js"></script>
+<script defer src="js/form.js"></script>
 </head>
 <body>
 
-<header class="site-header is-solid" data-style="always-solid">
-  <a href="index.html" class="brand">
-    <span class="brand-main">AAREM</span>
+<header class="site-header interior-header is-solid" data-style="always-solid" data-theme="light">
+  <a href="index.html" class="brand brand-blended" aria-label="AAREM by Farm of Eden home">
+    <img src="assets/optimized/gold-wordmark.webp" alt="AAREM" class="logo-img" width="600" height="200" decoding="async">
     <span class="brand-sub">BY FARM OF EDEN</span>
   </a>
   <nav class="nav-desktop">
@@ -45,7 +49,7 @@
   <a href="contact.html" class="btn btn-primary">Enquire Now</a>
 </div>
 
-<section class="section-tight section-cream" style="padding-top:170px;">
+<section class="section-tight section-cream">
   <div class="container">
     <div class="section-head center reveal" style="max-width:640px;">
       <span class="eyebrow" style="justify-content:center;">Get In Touch</span>
@@ -233,9 +237,5 @@
   // Runtime API URL for the frontend; points to Railway backend
   window.AAREM_API_URL = 'https://aaremeventspace-production.up.railway.app';
 </script>
-<script src="js/media-art.js"></script>
-<script src="js/main.js"></script>
-<script src="js/app-config.js"></script>
-<script src="js/form.js"></script>
 </body>
 </html>

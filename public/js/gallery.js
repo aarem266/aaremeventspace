@@ -26,12 +26,14 @@
   let visibleItems = [];
   let currentIndex = 0;
 
-  function openAt(index) {
+  function openAt(item) {
     visibleItems = Array.from(items).filter((i) => i.style.display !== 'none');
-    currentIndex = index;
+    currentIndex = visibleItems.indexOf(item);
+    if (currentIndex < 0) return;
     render();
     lightbox.classList.add('is-open');
     document.body.classList.add('nav-open');
+    document.documentElement.classList.add('nav-open');
   }
 
   function render() {
@@ -51,13 +53,14 @@
     lbCaption.textContent = item.dataset.caption || '';
   }
 
-  items.forEach((item, index) => {
-    item.addEventListener('click', () => openAt(index));
+  items.forEach((item) => {
+    item.addEventListener('click', () => openAt(item));
   });
 
   closeBtn && closeBtn.addEventListener('click', () => {
     lightbox.classList.remove('is-open');
     document.body.classList.remove('nav-open');
+    document.documentElement.classList.remove('nav-open');
   });
   prevBtn && prevBtn.addEventListener('click', () => {
     currentIndex = (currentIndex - 1 + visibleItems.length) % visibleItems.length;

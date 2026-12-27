@@ -12,15 +12,19 @@
 <meta property="og:url" content="https://www.aarembyfarmofeden.com/">
 <meta property="og:site_name" content="AAREM by Farm of Eden">
 <meta name="theme-color" content="#1F321F">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/optimized/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/optimized/fonts/jost-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="image" href="assets/optimized/hero-poster.webp" fetchpriority="high">
+<script defer src="js/media-art.js"></script>
+<script defer src="js/main.js"></script>
 </head>
 <body>
 
-<header class="site-header is-transparent">
-  <a class="brand" href="index.html" aria-label="AAREM by Farm of Eden home">
-    <img src="assets/new-logo.png" alt="AAREM by Farm of Eden" class="logo-img">
+<header class="site-header is-transparent hide-brand">
+  <a class="brand brand-blended" href="index.html" aria-label="AAREM by Farm of Eden home">
+    <img src="assets/optimized/gold-wordmark.webp" alt="AAREM" class="logo-img" width="600" height="200" decoding="async" fetchpriority="low">
+    <span class="brand-sub">BY FARM OF EDEN</span>
   </a>
   <nav class="nav-desktop">
     <ul class="nav-links">
@@ -47,13 +51,13 @@
 <!-- ============================= HERO ============================= -->
 <section class="hero">
   <div class="hero-media">
-    <video autoplay muted loop playsinline class="hero-video">
-      <source src="assets/Video Project 1.mp4" type="video/mp4">
+    <video autoplay muted loop playsinline preload="metadata" class="hero-video" poster="assets/optimized/hero-poster.webp" aria-hidden="true">
+      <source src="assets/optimized/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
+      <source src="assets/optimized/hero-desktop.mp4" type="video/mp4">
     </video>
   </div>
   <div class="hero-content">
-    <span class="eyebrow">Event Management · Farm of Eden</span>
-    <h1>AAREM<br>by Farm&nbsp;of&nbsp;Eden</h1>
+    <h1><img class="hero-wordmark" src="assets/optimized/hero-wordmark.webp" alt="AAREM" width="1000" height="333" fetchpriority="high" decoding="async">by Farm&nbsp;of&nbsp;Eden</h1>
     <p class="tagline">"Creating Moments That Last."</p>
     <p class="supporting">Thoughtfully planned celebrations that bring together creativity, nature and seamless execution — so every occasion feels uniquely yours.</p>
     <div class="hero-ctas">
@@ -69,7 +73,7 @@
   <div class="container">
     <div class="split reveal">
       <div class="split-media">
-        <img src="assets/ChatGPT Image Aug 21, 2026, 09_24_55 PM.png" alt="Outdoor celebration" class="media-frame-image">
+        <img src="assets/optimized/approach-900.webp" srcset="assets/optimized/approach-480.webp 480w, assets/optimized/approach-900.webp 900w" sizes="(max-width: 860px) 88vw, (max-width: 1320px) 41vw, 528px" alt="Outdoor celebration" class="media-frame-image" width="900" height="1350" loading="lazy" decoding="async">
       </div>
       <div class="split-copy">
         <span class="eyebrow">Our Approach</span>
@@ -93,7 +97,7 @@
     </div>
     <div class="card-grid reveal">
       <a href="events.html" class="event-card">
-        <img src="assets/ChatGPT Image Aug 21, 2026, 09_45_48 PM.png" alt="Private Celebrations" class="event-card-image">
+        <img src="assets/optimized/private-celebrations-900.webp" srcset="assets/optimized/private-celebrations-480.webp 480w, assets/optimized/private-celebrations-900.webp 900w" sizes="(max-width: 620px) 88vw, (max-width: 1080px) 42vw, (max-width: 1320px) 30vw, 370px" alt="Private Celebrations" class="event-card-image" width="900" height="1599" loading="lazy" decoding="async">
         <div class="event-card-content">
           <span class="eyebrow">01</span>
           <h3>Private Celebrations</h3>
@@ -101,7 +105,7 @@
         </div>
       </a>
       <a href="events.html" class="event-card">
-        <img src="assets/ChatGPT Image Aug 21, 2026, 09_40_07 PM.png" alt="Family Events" class="event-card-image">
+        <img src="assets/optimized/family-celebrations-900.webp" srcset="assets/optimized/family-celebrations-480.webp 480w, assets/optimized/family-celebrations-900.webp 900w" sizes="(max-width: 620px) 88vw, (max-width: 1080px) 42vw, (max-width: 1320px) 30vw, 370px" alt="Family Events" class="event-card-image" width="900" height="1599" loading="lazy" decoding="async">
         <div class="event-card-content">
           <span class="eyebrow">02</span>
           <h3>Family &amp; Social Events</h3>
@@ -109,7 +113,7 @@
         </div>
       </a>
       <a href="events.html" class="event-card">
-        <img src="assets/ChatGPT Image Aug 21, 2026, 09_52_44 PM.png" alt="Engagements" class="event-card-image">
+        <img src="assets/optimized/engagements-900.webp" srcset="assets/optimized/engagements-480.webp 480w, assets/optimized/engagements-900.webp 900w" sizes="(max-width: 620px) 88vw, (max-width: 1080px) 42vw, (max-width: 1320px) 30vw, 370px" alt="Engagements" class="event-card-image" width="900" height="1599" loading="lazy" decoding="async">
         <div class="event-card-content">
           <span class="eyebrow">03</span>
           <h3>Engagements &amp; Special Occasions</h3>
@@ -117,7 +121,7 @@
         </div>
       </a>
       <a href="events.html" class="event-card">
-        <img src="assets/ChatGPT Image Aug 21, 2026, 10_00_51 PM.png" alt="Corporate Events" class="event-card-image">
+        <img src="assets/optimized/corporate-events-900.webp" srcset="assets/optimized/corporate-events-480.webp 480w, assets/optimized/corporate-events-900.webp 900w" sizes="(max-width: 620px) 88vw, (max-width: 1080px) 42vw, (max-width: 1320px) 30vw, 370px" alt="Corporate Events" class="event-card-image" width="900" height="1599" loading="lazy" decoding="async">
         <div class="event-card-content">
           <span class="eyebrow">04</span>
           <h3>Corporate Events</h3>
@@ -125,7 +129,7 @@
         </div>
       </a>
       <a href="events.html" class="event-card">
-        <img src="assets/ChatGPT Image Aug 21, 2026, 10_08_14 PM.png" alt="Customized Events" class="event-card-image">
+        <img src="assets/optimized/customized-events-900.webp" srcset="assets/optimized/customized-events-480.webp 480w, assets/optimized/customized-events-900.webp 900w" sizes="(max-width: 620px) 88vw, (max-width: 1080px) 42vw, (max-width: 1320px) 30vw, 370px" alt="Customized Events" class="event-card-image" width="900" height="1599" loading="lazy" decoding="async">
         <div class="event-card-content">
           <span class="eyebrow">05</span>
           <h3>Customized Events</h3>
@@ -141,7 +145,7 @@
   <div class="container">
     <div class="split reverse reveal">
       <div class="split-media">
-        <img src="assets/ChatGPT Image Aug 21, 2026, 10_15_18 PM.png" alt="Farm of Eden landscape" class="media-frame-image">
+        <img src="assets/optimized/farm-landscape-900.webp" srcset="assets/optimized/farm-landscape-480.webp 480w, assets/optimized/farm-landscape-900.webp 900w" sizes="(max-width: 860px) 88vw, (max-width: 1320px) 41vw, 528px" alt="Farm of Eden landscape" class="media-frame-image" width="900" height="1598" loading="lazy" decoding="async">
       </div>
       <div class="split-copy">
         <span class="eyebrow">Our Story</span>
@@ -201,13 +205,13 @@
       <p class="lede">A glimpse of the setups, details and celebrations AAREM has brought to life.</p>
     </div>
     <div class="collage reveal">
-      <img src="https://source.unsplash.com/600x400/?event,setup,outdoor" alt="Event setup" class="collage-item collage-a">
-      <img src="https://source.unsplash.com/400x300/?wedding,decor,lights" alt="Lighting detail" class="collage-item collage-c">
-      <img src="https://source.unsplash.com/400x500/?table,decoration,flowers" alt="Tablescape" class="collage-item collage-d">
-      <img src="https://source.unsplash.com/500x400/?party,celebration,guests" alt="Guests celebrating" class="collage-item collage-b">
-      <img src="https://source.unsplash.com/500x400/?decor,detail,elegant" alt="Decor detail" class="collage-item collage-e">
-      <img src="https://source.unsplash.com/400x500/?behind,scenes,event" alt="Behind the scenes" class="collage-item collage-f">
-      <img src="https://source.unsplash.com/600x400/?outdoor,setup,garden" alt="Outdoor setup" class="collage-item collage-g">
+      <img src="assets/optimized/private-celebrations-900.webp" srcset="assets/optimized/private-celebrations-480.webp 480w, assets/optimized/private-celebrations-900.webp 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 44vw, 560px" alt="Outdoor celebration setup" class="collage-item collage-a" width="900" height="1599" loading="lazy" decoding="async">
+      <img src="assets/optimized/customized-events-900.webp" srcset="assets/optimized/customized-events-480.webp 480w, assets/optimized/customized-events-900.webp 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 30vw, 370px" alt="Hanging lights and garden dining" class="collage-item collage-c" width="900" height="1599" loading="lazy" decoding="async">
+      <img src="assets/optimized/engagements-900.webp" srcset="assets/optimized/engagements-480.webp 480w, assets/optimized/engagements-900.webp 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 30vw, 370px" alt="Floral tablescape" class="collage-item collage-d" width="900" height="1599" loading="lazy" decoding="async">
+      <img src="assets/optimized/family-celebrations-900.webp" srcset="assets/optimized/family-celebrations-480.webp 480w, assets/optimized/family-celebrations-900.webp 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 44vw, 560px" alt="Guests gathering in the garden" class="collage-item collage-b" width="900" height="1599" loading="lazy" decoding="async">
+      <img src="assets/optimized/corporate-events-900.webp" srcset="assets/optimized/corporate-events-480.webp 480w, assets/optimized/corporate-events-900.webp 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 30vw, 370px" alt="Outdoor gathering and decor" class="collage-item collage-e" width="900" height="1599" loading="lazy" decoding="async">
+      <img src="assets/optimized/approach-900.webp" srcset="assets/optimized/approach-480.webp 480w, assets/optimized/approach-900.webp 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 44vw, 560px" alt="Illuminated entrance to the event space" class="collage-item collage-f" width="900" height="1350" loading="lazy" decoding="async">
+      <img src="assets/optimized/farm-landscape-900.webp" srcset="assets/optimized/farm-landscape-480.webp 480w, assets/optimized/farm-landscape-900.webp 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 44vw, 560px" alt="Garden entrance at Farm of Eden" class="collage-item collage-g" width="900" height="1598" loading="lazy" decoding="async">
     </div>
     <div style="text-align:center;margin-top:44px;">
       <a href="gallery.html" class="btn btn-outline">View Full Gallery</a>
@@ -240,7 +244,7 @@
 <!-- =========================== FINAL CTA ============================ -->
 <section class="cta-band">
   <div class="hero-media">
-    <img src="https://source.unsplash.com/1200x600/?event,celebration,guests" alt="AAREM celebration" class="cta-banner-image">
+    <img src="assets/optimized/customized-events-900.webp" srcset="assets/optimized/customized-events-480.webp 480w, assets/optimized/customized-events-900.webp 900w" sizes="100vw" alt="Outdoor garden celebration" class="cta-banner-image" width="900" height="1599" loading="lazy" decoding="async">
   </div>
   <div class="cta-band-content container reveal">
     <span class="eyebrow" style="justify-content:center;">Let's Begin</span>
@@ -253,7 +257,7 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="assets/new-logo.png" alt="AAREM by Farm of Eden" class="footer-logo-img">
+        <img src="assets/optimized/footer-logo.webp" alt="AAREM by Farm of Eden" class="footer-logo-img" width="520" height="293" loading="lazy" decoding="async">
         <p>Designed with intention. Created with heart. Event management rooted in the calm and beauty of Farm of Eden.</p>
       </div>
       <div class="footer-col">
@@ -293,7 +297,5 @@
   // Runtime API URL for the frontend; points to Railway backend
   window.AAREM_API_URL = 'https://aaremeventspace-production.up.railway.app';
 </script>
-<script src="js/media-art.js"></script>
-<script src="js/main.js"></script>
 </body>
 </html>
