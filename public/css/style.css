@@ -1067,6 +1067,27 @@ html.gallery-lightbox-open, html.gallery-lightbox-open body { overflow: hidden; 
 .contact-info-item:last-child { border-bottom: 1px solid var(--forest-10); }
 .contact-info-item .ci-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); width: 90px; flex-shrink: 0; padding-top: 3px; }
 .contact-info-item .ci-value { font-size: 15.5px; overflow-wrap: anywhere; min-width: 0; }
+.contact-info-link { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.contact-info-link:hover { color: #715a2e; }
+.contact-map-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px clamp(16px, 3vw, 26px);
+  margin-top: 32px;
+  color: var(--forest-deep);
+  background: var(--white);
+  border: 1px solid var(--forest-10);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-raised);
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.contact-map-link:hover { border-color: var(--gold); box-shadow: var(--shadow-floating); }
+.contact-map-link:focus-visible, .contact-info-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.contact-map-link > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.contact-map-link strong { display: block; font-weight: 500; }
+.contact-map-description { display: block; font-size: 14px; color: #52614e; }
+.contact-map-icon, .contact-map-arrow { flex-shrink: 0; color: #715a2e; }
 .social-row { display: flex; gap: 16px; margin-top: 36px; }
 .social-row a {
   width: 42px; height: 42px;
@@ -1172,7 +1193,7 @@ html.gallery-lightbox-open, html.gallery-lightbox-open body { overflow: hidden; 
 .footer-brand p { opacity: 0.65; font-size: 13.5px; margin-top: 18px; max-width: 280px; }
 .footer-col h5 { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.footer-col a, .footer-col span { font-size: 14px; opacity: 0.8; }
+.footer-col a, .footer-col span { font-size: 14px; opacity: 0.8; overflow-wrap: anywhere; }
 .footer-col a:hover { opacity: 1; color: var(--gold); }
 .footer-bottom {
   display: flex;
