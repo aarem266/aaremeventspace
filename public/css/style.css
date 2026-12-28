@@ -746,34 +746,41 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6px) rotate
   position: absolute;
   left: 50%;
   top: 48%;
-  width: min(32%, 420px);
+  width: min(32%, 440px);
   transform: translate(-50%, -50%);
-  z-index: 3;
+  z-index: 5;
   text-align: center;
+  pointer-events: none;
 }
-.gallery-brand {
+.gallery-quote {
+  position: relative;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: #715a2e;
+  color: var(--forest-deep);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(28px, 3.2vw, 45px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
-.gallery-brand img { width: 100%; height: auto; }
-.gallery-brand span {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: clamp(10px, 1.09vw, 16px);
-  line-height: 1.5;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  margin-top: 1px;
+.gallery-quote span, .gallery-quote em { display: block; }
+.gallery-quote em { color: #a27a2d; font-weight: 400; }
+.gallery-flourish {
+  position: absolute;
+  top: -66px;
+  right: -8px;
+  width: clamp(92px, 10vw, 140px);
+  aspect-ratio: 470 / 333;
+  background: url('../assets/optimized/hero-wordmark.webp') right top / 213% auto no-repeat;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 63% 100%, 60% 80%, 61% 61%, 60% 43%, 42% 40%, 0 40%);
+  mix-blend-mode: multiply;
+  transform: rotate(9deg);
 }
 .gallery-hint {
   color: #777b70;
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  margin: 25px 0 0;
+  margin: 20px 0 0;
 }
 .gallery-hint-touch { display: none; }
 .gallery-toolbar {
@@ -1298,8 +1305,9 @@ html.gallery-lightbox-open, html.gallery-lightbox-open body { overflow: hidden; 
   .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery-wall { height: clamp(540px, calc(100vh - 171px), 690px); height: clamp(540px, calc(100svh - 171px), 690px); perspective: 900px; }
   .gallery-center { top: 46%; width: min(55%, 270px); }
-  .gallery-brand span { font-size: 10px; letter-spacing: 0.23em; }
-  .gallery-hint { font-size: 9px; letter-spacing: 0.08em; margin-top: 17px; }
+  .gallery-quote { font-size: clamp(19px, 5.2vw, 28px); }
+  .gallery-flourish { top: -37px; right: -4px; width: clamp(55px, 16vw, 82px); }
+  .gallery-hint { font-size: 9px; letter-spacing: 0.08em; margin-top: 14px; }
   .gallery-toolbar { min-height: 0; padding: 10px 16px 25px; }
   .filter-bar { gap: 7px; }
   .filter-btn { min-height: 44px; padding: 7px 11px; font-size: 11px; }
