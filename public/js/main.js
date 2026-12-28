@@ -218,7 +218,7 @@
 
   // Mark active nav link
   const current = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-links a, .mobile-nav a').forEach((a) => {
+  document.querySelectorAll('.nav-desktop a, .mobile-nav a').forEach((a) => {
     const href = a.getAttribute('href');
     if (href === current || (current === '' && href === 'index.html')) {
       a.classList.add('active');

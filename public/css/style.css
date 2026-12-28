@@ -317,6 +317,7 @@ body.nav-open .site-header .brand-blended .logo-img {
 }
 .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
 .nav-links a:hover, .nav-links a.active { color: var(--nav-accent); }
+.site-header .btn-outline.active { color: var(--nav-accent); }
 .site-header .btn-outline:hover {
   background: var(--nav-ink);
   border-color: var(--nav-ink);
@@ -375,7 +376,8 @@ body.nav-open .site-header .brand-blended .logo-img {
   to { opacity: 1; transform: translateY(0); }
 }
 .mobile-nav a { font-family: var(--font-serif); font-size: clamp(24px, 7vw, 30px); }
-.mobile-nav a.active { color: #ecd29a; }
+.mobile-nav a.active:not(.btn) { color: #ecd29a; }
+.mobile-nav .btn.active { border-color: var(--cream); }
 .mobile-nav .btn {
   margin-top: 10px;
   max-width: 100%;
