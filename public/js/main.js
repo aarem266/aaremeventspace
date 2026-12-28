@@ -74,17 +74,26 @@
 
   // Keep a poster visible until the decorative video has started playing.
   const heroVideo = heroMedia?.querySelector('video');
+  const videoSources = heroVideo ? Array.from(heroVideo.querySelectorAll('source')).map((source) => ({
+    url: source.src,
+    media: source.media ? window.matchMedia(source.media) : null,
+  })) : [];
   const portraitLayout = heroVideo && window.matchMedia('(max-width: 767px) and (orientation: portrait)');
-  function updateHeroPoster() {
-    if (heroVideo) {
-      heroVideo.poster = portraitLayout.matches
-        ? 'assets/optimized/hero-portrait-poster.webp'
-        : 'assets/optimized/hero-poster.webp';
+  function updateHeroSource() {
+    heroVideo.poster = portraitLayout.matches
+      ? 'assets/optimized/hero-portrait-poster.webp'
+      : 'assets/optimized/hero-poster.webp';
+    const source = videoSources.find(({ media }) => !media || media.matches);
+    // Assign the selected URL directly for mobile browsers that ignore media on video sources.
+    if (source && heroVideo.src !== source.url) {
+      heroMedia.classList.remove('is-playing');
+      heroVideo.src = source.url;
     }
   }
   if (heroVideo) {
-    updateHeroPoster();
     heroVideo.muted = true;
+    heroVideo.autoplay = !reducedMotion.matches;
+    updateHeroSource();
     heroVideo.addEventListener('timeupdate', () => {
       if (!heroVideo.paused && heroVideo.currentTime > 0) heroMedia.classList.add('is-playing');
     });
@@ -98,7 +107,7 @@
     let heroInView = false;
     function syncVideo() {
       if (!heroVideo) return;
-      if (heroInView && !document.hidden) {
+      if (heroInView && !document.hidden && !reducedMotion.matches) {
         if (heroVideo.paused) heroVideo.play().catch(() => {});
       } else if (!heroVideo.paused) {
         heroVideo.pause();
@@ -116,16 +125,23 @@
     document.querySelectorAll('.hero-media').forEach((media) => mediaObserver.observe(media));
     if (heroVideo) {
       document.addEventListener('visibilitychange', syncVideo);
-      hero.addEventListener('touchend', syncVideo, { passive: true, once: true });
+      hero.addEventListener('touchend', syncVideo, { passive: true });
       heroVideo.addEventListener('playing', syncVideo);
       function switchOrientation() {
-        updateHeroPoster();
-        heroMedia.classList.remove('is-playing');
-        heroVideo.load();
+        updateHeroSource();
         syncVideo();
       }
-      if (portraitLayout.addEventListener) portraitLayout.addEventListener('change', switchOrientation);
-      else portraitLayout.addListener(switchOrientation);
+      videoSources.forEach(({ media }) => {
+        if (!media) return;
+        if (media.addEventListener) media.addEventListener('change', switchOrientation);
+        else media.addListener(switchOrientation);
+      });
+      function updateMotionPreference() {
+        heroVideo.autoplay = !reducedMotion.matches;
+        syncVideo();
+      }
+      if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', updateMotionPreference);
+      else reducedMotion.addListener(updateMotionPreference);
     }
   }
 

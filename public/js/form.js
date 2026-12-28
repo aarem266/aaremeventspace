@@ -92,6 +92,7 @@
       if (!res.ok) throw new Error('Request failed');
       form.classList.add('is-hidden');
       successPanel.classList.add('is-visible');
+      successPanel.focus({ preventScroll: true });
       successPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
       form.reset();
     } catch (err) {

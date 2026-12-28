@@ -50,7 +50,7 @@
 <!-- ============================= HERO ============================= -->
 <section class="hero">
   <div class="hero-media">
-    <video autoplay muted loop playsinline preload="metadata" class="hero-video" aria-hidden="true">
+    <video autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/optimized/hero-poster.webp" class="hero-video" aria-hidden="true">
       <source src="assets/optimized/hero-portrait.mp4" type="video/mp4" media="(max-width: 767px) and (orientation: portrait)">
       <source src="assets/optimized/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
       <source src="assets/optimized/hero-desktop.mp4" type="video/mp4">
@@ -227,16 +227,9 @@
       <h2>See the AAREM Experience</h2>
     </div>
     <div class="video-feature reveal">
-      <!--
-        REPLACE WITH REAL MEDIA:
-        <video controls poster="assets/video-poster.jpg">
-          <source src="assets/video/aarem-highlights.mp4" type="video/mp4">
-        </video>
-      -->
-      <div class="media-frame" data-art="backwater" style="width:100%;height:100%;border-radius:0;"></div>
-      <button class="play-button" aria-label="Play AAREM showreel">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-      </button>
+      <video controls playsinline webkit-playsinline preload="none" poster="assets/optimized/hero-poster.webp" aria-label="AAREM venue film">
+        <source src="assets/optimized/hero-desktop.mp4" type="video/mp4">
+      </video>
     </div>
   </div>
 </section>
