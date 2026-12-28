@@ -10,7 +10,7 @@ const publicDirectory = path.join(__dirname, '..', 'public');
 
 app.use(compression());
 app.use(express.json({ limit: '32kb' }));
-app.use('/assets/optimized', express.static(path.join(publicDirectory, 'assets', 'optimized'), { maxAge: '1d' }));
+app.use('/assets/optimized', express.static(path.join(publicDirectory, 'assets', 'optimized'), { maxAge: '7d' }));
 app.use(express.static(publicDirectory));
 
 app.all('/api/enquiry', enquiryHandler);

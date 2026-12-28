@@ -15,9 +15,8 @@
 <link rel="preload" href="assets/optimized/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/optimized/fonts/jost-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<link rel="preload" as="image" href="assets/optimized/hero-portrait-poster.webp" media="(max-width: 767px) and (orientation: portrait)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/optimized/hero-poster.webp" media="(min-width: 768px), (orientation: landscape)" fetchpriority="high">
-<script defer src="js/media-art.js"></script>
+<link rel="preload" as="image" href="assets/optimized/hero-portrait-poster.webp?v=2" media="(max-width: 767px) and (orientation: portrait)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/optimized/hero-poster.webp?v=2" media="(min-width: 768px), (orientation: landscape)" fetchpriority="high">
 <script defer src="js/main.js"></script>
 </head>
 <body>
@@ -50,14 +49,13 @@
 <!-- ============================= HERO ============================= -->
 <section class="hero">
   <div class="hero-media">
-    <video autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/optimized/hero-poster.webp" class="hero-video" aria-hidden="true">
-      <source src="assets/optimized/hero-portrait.mp4" type="video/mp4" media="(max-width: 767px) and (orientation: portrait)">
-      <source src="assets/optimized/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
-      <source src="assets/optimized/hero-desktop.mp4" type="video/mp4">
-    </video>
+    <video muted loop playsinline webkit-playsinline preload="none" class="hero-video" aria-hidden="true"
+      data-portrait-src="assets/optimized/hero-portrait.mp4?v=2"
+      data-mobile-src="assets/optimized/hero-mobile.mp4?v=2"
+      data-desktop-src="assets/optimized/hero-desktop.mp4?v=2"></video>
   </div>
   <div class="hero-content">
-    <h1><img class="hero-wordmark" src="assets/optimized/hero-wordmark.webp" alt="AAREM" width="1000" height="333" fetchpriority="high" decoding="async">by Farm&nbsp;of&nbsp;Eden</h1>
+    <h1><img class="hero-wordmark" src="assets/optimized/hero-wordmark.webp" srcset="assets/optimized/hero-wordmark-480.webp 480w, assets/optimized/hero-wordmark-720.webp 720w, assets/optimized/hero-wordmark.webp 1000w" sizes="(max-width: 1040px) and (max-height: 500px) and (orientation: landscape) 180px, (max-width: 440px) 150px, (max-width: 620px) 210px, (max-width: 1040px) 340px, 410px" alt="AAREM" width="1000" height="333" fetchpriority="high" decoding="async">by Farm&nbsp;of&nbsp;Eden</h1>
     <p class="tagline">"Creating Moments That Last."</p>
     <p class="supporting">Thoughtfully planned celebrations that bring together creativity, nature and seamless execution — so every occasion feels uniquely yours.</p>
     <div class="hero-ctas">
@@ -73,7 +71,7 @@
   <div class="container">
     <div class="split reveal">
       <div class="split-media">
-        <img src="assets/optimized/approach-900.webp" srcset="assets/optimized/approach-480.webp 480w, assets/optimized/approach-900.webp 900w" sizes="(max-width: 860px) 88vw, (max-width: 1320px) 41vw, 528px" alt="Outdoor celebration" class="media-frame-image" width="900" height="1350" loading="lazy" decoding="async">
+        <img src="assets/optimized/approach-320.webp?v=2" data-srcset="assets/optimized/approach-320.webp?v=2 320w, assets/optimized/approach-480.webp?v=2 480w, assets/optimized/approach-640.webp?v=2 640w, assets/optimized/approach-900.webp?v=2 900w" sizes="(max-width: 860px) 88vw, (max-width: 1320px) 41vw, 528px" alt="Outdoor celebration" class="media-frame-image" width="900" height="1350" loading="lazy" fetchpriority="low" decoding="async">
       </div>
       <div class="split-copy">
         <span class="eyebrow">Our Approach</span>
@@ -97,7 +95,7 @@
     </div>
     <div class="card-grid reveal">
       <a href="events.html" class="event-card">
-        <img src="assets/optimized/private-celebrations-900.webp" srcset="assets/optimized/private-celebrations-480.webp 480w, assets/optimized/private-celebrations-900.webp 900w" sizes="(max-width: 620px) 88vw, (max-width: 1080px) 42vw, (max-width: 1320px) 30vw, 370px" alt="Private Celebrations" class="event-card-image" width="900" height="1599" loading="lazy" decoding="async">
+        <img src="assets/optimized/private-celebrations-900.webp?v=2" srcset="assets/optimized/private-celebrations-320.webp?v=2 320w, assets/optimized/private-celebrations-480.webp?v=2 480w, assets/optimized/private-celebrations-640.webp?v=2 640w, assets/optimized/private-celebrations-900.webp?v=2 900w" sizes="(max-width: 620px) 88vw, (max-width: 1080px) 42vw, (max-width: 1320px) 30vw, 370px" alt="Private Celebrations" class="event-card-image" width="900" height="1599" loading="lazy" fetchpriority="low" decoding="async">
         <div class="event-card-content">
           <span class="eyebrow">01</span>
           <h3>Private Celebrations</h3>
@@ -105,7 +103,7 @@
         </div>
       </a>
       <a href="events.html" class="event-card">
-        <img src="assets/optimized/family-celebrations-900.webp" srcset="assets/optimized/family-celebrations-480.webp 480w, assets/optimized/family-celebrations-900.webp 900w" sizes="(max-width: 620px) 88vw, (max-width: 1080px) 42vw, (max-width: 1320px) 30vw, 370px" alt="Family Events" class="event-card-image" width="900" height="1599" loading="lazy" decoding="async">
+        <img src="assets/optimized/family-celebrations-900.webp?v=2" srcset="assets/optimized/family-celebrations-320.webp?v=2 320w, assets/optimized/family-celebrations-480.webp?v=2 480w, assets/optimized/family-celebrations-640.webp?v=2 640w, assets/optimized/family-celebrations-900.webp?v=2 900w" sizes="(max-width: 620px) 88vw, (max-width: 1080px) 42vw, (max-width: 1320px) 30vw, 370px" alt="Family Events" class="event-card-image" width="900" height="1599" loading="lazy" fetchpriority="low" decoding="async">
         <div class="event-card-content">
           <span class="eyebrow">02</span>
           <h3>Family &amp; Social Events</h3>
@@ -113,7 +111,7 @@
         </div>
       </a>
       <a href="events.html" class="event-card">
-        <img src="assets/optimized/engagements-900.webp" srcset="assets/optimized/engagements-480.webp 480w, assets/optimized/engagements-900.webp 900w" sizes="(max-width: 620px) 88vw, (max-width: 1080px) 42vw, (max-width: 1320px) 30vw, 370px" alt="Engagements" class="event-card-image" width="900" height="1599" loading="lazy" decoding="async">
+        <img src="assets/optimized/engagements-900.webp?v=2" srcset="assets/optimized/engagements-320.webp?v=2 320w, assets/optimized/engagements-480.webp?v=2 480w, assets/optimized/engagements-640.webp?v=2 640w, assets/optimized/engagements-900.webp?v=2 900w" sizes="(max-width: 620px) 88vw, (max-width: 1080px) 42vw, (max-width: 1320px) 30vw, 370px" alt="Engagements" class="event-card-image" width="900" height="1599" loading="lazy" fetchpriority="low" decoding="async">
         <div class="event-card-content">
           <span class="eyebrow">03</span>
           <h3>Engagements &amp; Special Occasions</h3>
@@ -121,7 +119,7 @@
         </div>
       </a>
       <a href="events.html" class="event-card">
-        <img src="assets/optimized/corporate-events-900.webp" srcset="assets/optimized/corporate-events-480.webp 480w, assets/optimized/corporate-events-900.webp 900w" sizes="(max-width: 620px) 88vw, (max-width: 1080px) 42vw, (max-width: 1320px) 30vw, 370px" alt="Corporate Events" class="event-card-image" width="900" height="1599" loading="lazy" decoding="async">
+        <img src="assets/optimized/corporate-events-900.webp?v=2" srcset="assets/optimized/corporate-events-320.webp?v=2 320w, assets/optimized/corporate-events-480.webp?v=2 480w, assets/optimized/corporate-events-640.webp?v=2 640w, assets/optimized/corporate-events-900.webp?v=2 900w" sizes="(max-width: 620px) 88vw, (max-width: 1080px) 42vw, (max-width: 1320px) 30vw, 370px" alt="Corporate Events" class="event-card-image" width="900" height="1599" loading="lazy" fetchpriority="low" decoding="async">
         <div class="event-card-content">
           <span class="eyebrow">04</span>
           <h3>Corporate Events</h3>
@@ -129,7 +127,7 @@
         </div>
       </a>
       <a href="events.html" class="event-card">
-        <img src="assets/optimized/customized-events-900.webp" srcset="assets/optimized/customized-events-480.webp 480w, assets/optimized/customized-events-900.webp 900w" sizes="(max-width: 620px) 88vw, (max-width: 1080px) 42vw, (max-width: 1320px) 30vw, 370px" alt="Customized Events" class="event-card-image" width="900" height="1599" loading="lazy" decoding="async">
+        <img src="assets/optimized/customized-events-900.webp?v=2" srcset="assets/optimized/customized-events-320.webp?v=2 320w, assets/optimized/customized-events-480.webp?v=2 480w, assets/optimized/customized-events-640.webp?v=2 640w, assets/optimized/customized-events-900.webp?v=2 900w" sizes="(max-width: 620px) 88vw, (max-width: 1080px) 42vw, (max-width: 1320px) 30vw, 370px" alt="Customized Events" class="event-card-image" width="900" height="1599" loading="lazy" fetchpriority="low" decoding="async">
         <div class="event-card-content">
           <span class="eyebrow">05</span>
           <h3>Customized Events</h3>
@@ -145,7 +143,7 @@
   <div class="container">
     <div class="split reverse reveal">
       <div class="split-media">
-        <img src="assets/optimized/farm-landscape-900.webp" srcset="assets/optimized/farm-landscape-480.webp 480w, assets/optimized/farm-landscape-900.webp 900w" sizes="(max-width: 860px) 88vw, (max-width: 1320px) 41vw, 528px" alt="Farm of Eden landscape" class="media-frame-image" width="900" height="1598" loading="lazy" decoding="async">
+        <img src="assets/optimized/farm-landscape-900.webp?v=2" srcset="assets/optimized/farm-landscape-320.webp?v=2 320w, assets/optimized/farm-landscape-480.webp?v=2 480w, assets/optimized/farm-landscape-640.webp?v=2 640w, assets/optimized/farm-landscape-900.webp?v=2 900w" sizes="(max-width: 860px) 88vw, (max-width: 1320px) 41vw, 528px" alt="Farm of Eden landscape" class="media-frame-image" width="900" height="1598" loading="lazy" fetchpriority="low" decoding="async">
       </div>
       <div class="split-copy">
         <span class="eyebrow">Our Story</span>
@@ -205,13 +203,13 @@
       <p class="lede">A glimpse of the setups, details and celebrations AAREM has brought to life.</p>
     </div>
     <div class="collage reveal">
-      <img src="assets/optimized/private-celebrations-900.webp" srcset="assets/optimized/private-celebrations-480.webp 480w, assets/optimized/private-celebrations-900.webp 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 44vw, 560px" alt="Outdoor celebration setup" class="collage-item collage-a" width="900" height="1599" loading="lazy" decoding="async">
-      <img src="assets/optimized/customized-events-900.webp" srcset="assets/optimized/customized-events-480.webp 480w, assets/optimized/customized-events-900.webp 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 30vw, 370px" alt="Hanging lights and garden dining" class="collage-item collage-c" width="900" height="1599" loading="lazy" decoding="async">
-      <img src="assets/optimized/engagements-900.webp" srcset="assets/optimized/engagements-480.webp 480w, assets/optimized/engagements-900.webp 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 30vw, 370px" alt="Floral tablescape" class="collage-item collage-d" width="900" height="1599" loading="lazy" decoding="async">
-      <img src="assets/optimized/family-celebrations-900.webp" srcset="assets/optimized/family-celebrations-480.webp 480w, assets/optimized/family-celebrations-900.webp 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 44vw, 560px" alt="Guests gathering in the garden" class="collage-item collage-b" width="900" height="1599" loading="lazy" decoding="async">
-      <img src="assets/optimized/corporate-events-900.webp" srcset="assets/optimized/corporate-events-480.webp 480w, assets/optimized/corporate-events-900.webp 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 30vw, 370px" alt="Outdoor gathering and decor" class="collage-item collage-e" width="900" height="1599" loading="lazy" decoding="async">
-      <img src="assets/optimized/approach-900.webp" srcset="assets/optimized/approach-480.webp 480w, assets/optimized/approach-900.webp 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 44vw, 560px" alt="Illuminated entrance to the event space" class="collage-item collage-f" width="900" height="1350" loading="lazy" decoding="async">
-      <img src="assets/optimized/farm-landscape-900.webp" srcset="assets/optimized/farm-landscape-480.webp 480w, assets/optimized/farm-landscape-900.webp 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 44vw, 560px" alt="Garden entrance at Farm of Eden" class="collage-item collage-g" width="900" height="1598" loading="lazy" decoding="async">
+      <img src="assets/optimized/private-celebrations-900.webp?v=2" srcset="assets/optimized/private-celebrations-320.webp?v=2 320w, assets/optimized/private-celebrations-480.webp?v=2 480w, assets/optimized/private-celebrations-640.webp?v=2 640w, assets/optimized/private-celebrations-900.webp?v=2 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 44vw, 560px" alt="Outdoor celebration setup" class="collage-item collage-a" width="900" height="1599" loading="lazy" fetchpriority="low" decoding="async">
+      <img src="assets/optimized/customized-events-900.webp?v=2" srcset="assets/optimized/customized-events-320.webp?v=2 320w, assets/optimized/customized-events-480.webp?v=2 480w, assets/optimized/customized-events-640.webp?v=2 640w, assets/optimized/customized-events-900.webp?v=2 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 30vw, 370px" alt="Hanging lights and garden dining" class="collage-item collage-c" width="900" height="1599" loading="lazy" fetchpriority="low" decoding="async">
+      <img src="assets/optimized/engagements-900.webp?v=2" srcset="assets/optimized/engagements-320.webp?v=2 320w, assets/optimized/engagements-480.webp?v=2 480w, assets/optimized/engagements-640.webp?v=2 640w, assets/optimized/engagements-900.webp?v=2 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 30vw, 370px" alt="Floral tablescape" class="collage-item collage-d" width="900" height="1599" loading="lazy" fetchpriority="low" decoding="async">
+      <img src="assets/optimized/family-celebrations-900.webp?v=2" srcset="assets/optimized/family-celebrations-320.webp?v=2 320w, assets/optimized/family-celebrations-480.webp?v=2 480w, assets/optimized/family-celebrations-640.webp?v=2 640w, assets/optimized/family-celebrations-900.webp?v=2 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 44vw, 560px" alt="Guests gathering in the garden" class="collage-item collage-b" width="900" height="1599" loading="lazy" fetchpriority="low" decoding="async">
+      <img src="assets/optimized/corporate-events-900.webp?v=2" srcset="assets/optimized/corporate-events-320.webp?v=2 320w, assets/optimized/corporate-events-480.webp?v=2 480w, assets/optimized/corporate-events-640.webp?v=2 640w, assets/optimized/corporate-events-900.webp?v=2 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 30vw, 370px" alt="Outdoor gathering and decor" class="collage-item collage-e" width="900" height="1599" loading="lazy" fetchpriority="low" decoding="async">
+      <img src="assets/optimized/approach-900.webp?v=2" srcset="assets/optimized/approach-320.webp?v=2 320w, assets/optimized/approach-480.webp?v=2 480w, assets/optimized/approach-640.webp?v=2 640w, assets/optimized/approach-900.webp?v=2 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 44vw, 560px" alt="Illuminated entrance to the event space" class="collage-item collage-f" width="900" height="1350" loading="lazy" fetchpriority="low" decoding="async">
+      <img src="assets/optimized/farm-landscape-900.webp?v=2" srcset="assets/optimized/farm-landscape-320.webp?v=2 320w, assets/optimized/farm-landscape-480.webp?v=2 480w, assets/optimized/farm-landscape-640.webp?v=2 640w, assets/optimized/farm-landscape-900.webp?v=2 900w" sizes="(max-width: 860px) 43vw, (max-width: 1320px) 44vw, 560px" alt="Garden entrance at Farm of Eden" class="collage-item collage-g" width="900" height="1598" loading="lazy" fetchpriority="low" decoding="async">
     </div>
     <div style="text-align:center;margin-top:44px;">
       <a href="gallery.html" class="btn btn-outline">View Full Gallery</a>
@@ -227,8 +225,8 @@
       <h2>See the AAREM Experience</h2>
     </div>
     <div class="video-feature reveal">
-      <video controls playsinline webkit-playsinline preload="none" poster="assets/optimized/hero-poster.webp" aria-label="AAREM venue film">
-        <source src="assets/optimized/hero-desktop.mp4" type="video/mp4">
+      <video controls playsinline webkit-playsinline preload="none" data-poster="assets/optimized/hero-poster.webp?v=2" aria-label="AAREM venue film">
+        <source src="assets/optimized/hero-desktop.mp4?v=2" type="video/mp4">
       </video>
     </div>
   </div>
@@ -237,7 +235,7 @@
 <!-- =========================== FINAL CTA ============================ -->
 <section class="cta-band">
   <div class="hero-media">
-    <img src="assets/optimized/customized-events-900.webp" srcset="assets/optimized/customized-events-480.webp 480w, assets/optimized/customized-events-900.webp 900w" sizes="100vw" alt="Outdoor garden celebration" class="cta-banner-image" width="900" height="1599" loading="lazy" decoding="async">
+    <img src="assets/optimized/customized-events-900.webp?v=2" srcset="assets/optimized/customized-events-320.webp?v=2 320w, assets/optimized/customized-events-480.webp?v=2 480w, assets/optimized/customized-events-640.webp?v=2 640w, assets/optimized/customized-events-900.webp?v=2 900w" sizes="100vw" alt="Outdoor garden celebration" class="cta-banner-image" width="900" height="1599" loading="lazy" fetchpriority="low" decoding="async">
   </div>
   <div class="cta-band-content container reveal">
     <span class="eyebrow" style="justify-content:center;">Let's Begin</span>
@@ -250,7 +248,7 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="assets/optimized/footer-logo.webp" alt="AAREM by Farm of Eden" class="footer-logo-img" width="520" height="293" loading="lazy" decoding="async">
+        <img src="assets/optimized/footer-logo.webp" alt="AAREM by Farm of Eden" class="footer-logo-img" width="520" height="293" loading="lazy" fetchpriority="low" decoding="async">
         <p>Designed with intention. Created with heart. Event management rooted in the calm and beauty of Farm of Eden.</p>
       </div>
       <div class="footer-col">

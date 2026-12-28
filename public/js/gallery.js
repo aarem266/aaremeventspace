@@ -17,7 +17,7 @@
   let currentIndex = 0;
   let opener;
 
-  // Shift the photograph planes at different speeds while the wordmark stays centered.
+  // Shift the photograph planes at different speeds while the quote stays centered.
   let sceneFrame = null;
   let scenePointerX;
   let scenePointerY;
@@ -60,11 +60,21 @@
 
   function render() {
     const item = visibleItems[currentIndex];
-    const image = item.querySelector('img').cloneNode();
-    image.removeAttribute('srcset');
-    image.removeAttribute('sizes');
-    image.loading = 'eager';
-    lbFrame.replaceChildren(image);
+    const thumbnail = item.querySelector('img');
+    const preview = new Image();
+    preview.alt = thumbnail.alt;
+    preview.decoding = 'async';
+    preview.src = thumbnail.currentSrc || thumbnail.src;
+    lbFrame.replaceChildren(preview);
+
+    // Show the cached preview first, then replace it with the uncropped photograph.
+    const fullImage = new Image();
+    fullImage.alt = thumbnail.alt;
+    fullImage.decoding = 'async';
+    fullImage.onload = () => {
+      if (lbFrame.firstElementChild === preview) lbFrame.replaceChildren(fullImage);
+    };
+    fullImage.src = thumbnail.dataset.fullSrc || thumbnail.src;
     lbCaption.textContent = `${item.dataset.caption} · ${currentIndex + 1} / ${visibleItems.length}`;
     prevBtn.hidden = nextBtn.hidden = visibleItems.length < 2;
   }
