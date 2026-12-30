@@ -94,7 +94,7 @@
       if (heroVideo.src !== source) {
         heroMedia.classList.remove('is-playing');
         heroVideo.poster = portraitLayout.matches
-          ? 'assets/optimized/hero-portrait-poster.webp?v=2'
+          ? 'assets/optimized/hero-portrait-poster.webp?v=3'
           : 'assets/optimized/hero-poster.webp?v=2';
         heroVideo.src = source;
       }

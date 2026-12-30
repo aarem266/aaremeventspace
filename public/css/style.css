@@ -1355,7 +1355,7 @@ html.gallery-lightbox-open, html.gallery-lightbox-open body { overflow: hidden; 
 
 @media (max-width: 767px) and (orientation: portrait) {
   .hero > .hero-media {
-    --hero-poster: url('../assets/optimized/hero-portrait-poster.webp?v=2');
+    --hero-poster: url('../assets/optimized/hero-portrait-poster.webp?v=3');
     inset: 0;
   }
   .hero-video { animation: none; }
